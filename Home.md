@@ -1,8 +1,11 @@
+<div id="top"></div>
+
 # ESP32 libraries
 
-(Arduino) libraries for ESP32 wihich maybe are usefull)
+(Arduino) libraries for ESP32 which maybe are usefull)
 
 ***Note that master is generally a work in progress, and you probably want to use a tagged release version.***
+
 
 
 - - -
@@ -112,7 +115,7 @@
 >         Serial.print("-- Gas: "); Serial.println(bme680sensor->getGas());
 >     }
 
-> RETURNS:
+### RETURN:
 >     void readData();
 >     String getTemperature();
 >     String getHumidity();
@@ -128,31 +131,31 @@
 
 - - -
 ## TITLE: 
-> 	rz_dht.h
+>     rz_dht.h
 
 ### BRIEF:
-> 	library
+>     library
 
 ### DESC: 
-> 	Arduino lib for ESP32 DHT11, DHT22 (AM2302), DHT21 (AM2301) Sensors
+>     Arduino lib for ESP32 DHT11, DHT22 (AM2302), DHT21 (AM2301) Sensors
 
 ### SOURCE: 
-> 	https://github.com/Zheng-Bote/esp32_libs
+>     https://github.com/Zheng-Bote/esp32_libs
 
 ### SYNTAX:
-> 	#include "rz_dht.h"
-> 	RZ_DHT *dhtsensor = new RZ_DHT();
-> 	
-> 	void readData();
-> 	String getTemperature();
-> 	String getHumidity();
+>     #include "rz_dht.h"
+>     RZ_DHT *dhtsensor = new RZ_DHT();
+>     
+>     void readData();
+>     String getTemperature();
+>     String getHumidity();
 >     bool getSensorStatus();
 
 ### RETURN:
-> 	void // read current sensor data
-> 	String temperature // 23.15 // °C
-> 	String humidity // 45.55 // %
-> 	bool error // true = sensor error, false = sensor reading ok
+>     void // read current sensor data
+>     String temperature // 23.15 // °C
+>     String humidity // 45.55 // %
+>     bool error // true = sensor error, false = sensor reading ok
 
 ### HISTORY:
 > Version | Date       | Developer  | Comments
@@ -163,25 +166,25 @@
 
 - - -
 ## TITLE: 
-> 	rz_http.h
+>     rz_http.h
 
 ### BRIEF:
-> 	library
+>     library
 
 ### DESC: 
->   Arduino lib for ESP32 http client. Gets the current firmware version on Github
+>     Arduino lib for ESP32 http client. Gets the current firmware version on Github
 
 ### SOURCE: 
->   https://github.com/Zheng-Bote/ESP32_libs
+>     https://github.com/Zheng-Bote/ESP32_libs
 
-###   SYNTAX:
->   #include "rz_http.h"
->   #include "rz_version.h"
->   
->   RZ_HTTP *httpclient = new RZ_HTTP();
->   RZ_Version *versions = new RZ_Version();
->   
->   checkVersion(versions->checkVersions(appVersion, httpclient->checkFirmware()));  
+### SYNTAX:
+>     #include "rz_http.h"
+>     #include "rz_version.h"
+>     
+>     RZ_HTTP *httpclient = new RZ_HTTP();
+>     RZ_Version *versions = new RZ_Version();
+>     
+>     checkVersion(versions->checkVersions(appVersion, httpclient->checkFirmware()));  
 
 ### RETURN:
 >     std::string checkFirmware();
@@ -219,35 +222,35 @@
 
 - - -
 ## TITLE: 
->   rz_mqtt.h
+>     rz_mqtt.h
 
 ### BRIEF:
-> 	header only library
+>     header only library
 
 ### DESC: 
-> 	Arduino library for ESP32, with some MQTT client functionalities (publish, subscribe)
-> 	DEPENDENCIES:
-> 	- PubSubClient
-> 	
-> 	Topic begins allways with ESP32/ESP32-<Chip-ID> where "Chip-ID" = Mac-Address
-> 	
-> 	publishing:
-> 	- ESP32/ESP32-<Chip-ID>/status  // NTP time during boot/setup
-> 	- ESP32/ESP32-<Chip-ID>/temperature
-> 	- ESP32/ESP32-<Chip-ID>/humidity
-> 	
-> 	subscribing:
-> 	- ESP32/ESP32-<Chip-ID>/get_temperature
-> 	- ESP32/ESP32-<Chip-ID>/get_humidity
+>     Arduino library for ESP32, with some MQTT client functionalities (publish, subscribe)
+>     DEPENDENCIES:
+>     - PubSubClient
+>     
+>     Topic begins allways with ESP32/ESP32-<Chip-ID> where "Chip-ID" = Mac-Address
+>     
+>     publishing:
+>     - ESP32/ESP32-<Chip-ID>/status  // NTP time during boot/setup
+>     - ESP32/ESP32-<Chip-ID>/temperature
+>     - ESP32/ESP32-<Chip-ID>/humidity
+>     
+>     subscribing:
+>     - ESP32/ESP32-<Chip-ID>/get_temperature
+>     - ESP32/ESP32-<Chip-ID>/get_humidity
 
 ### SOURCE: 
->   https://github.com/Zheng-Bote/ESP32_libs
+>     https://github.com/Zheng-Bote/ESP32_libs
 
 ### SYNTAX:
-> 	#include "rz_mqtt.h"
-> 	
-> 	int rz_mqttclient_start(std::string hostId)
-> 	bool rz_mqtt_sendMsg(std::string mqtt_topic, char mqtt_msg[])
+>     #include "rz_mqtt.h"
+>     
+>     int rz_mqttclient_start(std::string hostId)
+>     bool rz_mqtt_sendMsg(std::string mqtt_topic, char mqtt_msg[])
 
 ### HISTORY:
 > Version | Date       | Developer  | Comments
@@ -259,28 +262,34 @@
 
 - - -
 ## TITLE: 
-> 	rz_ota.h
+>     rz_ota.h
 
 ### BRIEF:
-> 	header only library
+>     header only library
 
 ### DESC: 
-> 	Arduino library for ESP32 OTA firmware update
-> 	* don't use, deprecated
+>     Arduino library for ESP32 OTA firmware update
+>     Dependencies:
+>     #include <HTTPClient.h>
+>     #include <WiFi.h>
+>     #include <Update.h>
+>     #include "credentials.h" // see ESP32_libs/credentials.h
 
 ### SOURCE: 
-> 	https://github.com/Zheng-Bote/esp32_libs
+>     https://github.com/Zheng-Bote/esp32_libs
 
 ### SYNTAX:
-> 	#include "rz_ota.h"
+>     #include "rz_ota.h"
+>     rz_EspFwUpd();
 
 ### RETURN:
-> 	void
+>     void
 
 ### HISTORY:
 > Version | Date       | Developer        | Comments
 > ------- | ---------- | ---------------- | ---------------------------------------------------------------
 > 0.0.2   | 2018-10-14 | RZheng           | created 
+> 0.1.0   | 2022-03-19 | RZheng           | added, cleared: custom vals to credentials.h, dirty code a little bit cleared  
 
 
 - - -
@@ -349,8 +358,8 @@
 >   https://github.com/Zheng-Bote/ESP32_libs
 
 ### SYNTAX:
-> 	#include "ESP32/rz_system.h"
-> 	RZ_System *esp32System = new RZ_System();
+>     #include "ESP32/rz_system.h"
+>     RZ_System *esp32System = new RZ_System();
 
 ### RETURN:
 >     void doRestart();
@@ -376,28 +385,28 @@
 
 - - -
 ## TITLE: 
-> 	rz_version.h
+>     rz_version.h
 
 ### BRIEF: 
 >     header only library
 
 ### DESC: 
->   Arduino library, compares two semantic version strings
->   - based on a function developed by Pankaj Choudhary. Unfortunately I've lost the contact and his website. Please contact me 
+>     Arduino library, compares two semantic version strings
+>     - based on a function developed by Pankaj Choudhary. Unfortunately I've lost the contact and his website. Please contact me 
 
 ### SOURCE: 
->   https://github.com/Zheng-Bote/ESP32_libs
+>     https://github.com/Zheng-Bote/ESP32_libs
 
 ### SYNTAX:
->   #include "rz_version.h"
->   RZ_Version *versions = new RZ_Version();
->   int ret = versions->checkVersions("1.0.0", "1.1.0");
+>     #include "rz_version.h"
+>     RZ_Version *versions = new RZ_Version();
+>     int ret = versions->checkVersions("1.0.0", "1.1.0");
 
 ### RETURN:
->   int
->   0: version 1 is equal version 2 (ok)
->   1: version 1 is greater than version 2 (older version)
->   2: version 1 is smaller than version 2 (update available)
+>     int
+>     0: version 1 is equal version 2 (ok)
+>     1: version 1 is greater than version 2 (older version)
+>     2: version 1 is smaller than version 2 (update available)
 
 ### HISTORY:
 > Version | Date       | Developer        | Comments
@@ -408,23 +417,23 @@
 
 - - -
 ## TITLE: 
-> 	rz_webserver.h
+>     rz_webserver.h
 
 ### BRIEF:
-> 	header only library
+>     header only library
 
 ### DESC: 
-> 	Arduino library for ESP32, just provides the html content
+>     Arduino library for ESP32, just provides the html content
 
 ### SOURCE: 
-> 	https://github.com/Zheng-Bote/esp32_libs
+>     https://github.com/Zheng-Bote/esp32_libs
 
 ### SYNTAX:
-> 	#include "ESP32/rz_webserver.h"
-> 	webServer.on("/", handleRoot);
+>     #include "ESP32/rz_webserver.h"
+>     webServer.on("/", handleRoot);
 
 ### RETURN:
-> 	void
+>     void
 
 ### HISTORY:
 > Version | Date       | Developer        | Comments
@@ -435,24 +444,24 @@
 
 - - -
 ## TITLE: 
-> 	websocket.h
+>     rz_websocket.h
 
 ### BRIEF:
-> 	header only library
+>     header only library
 
 ### DESC: 
-> 	Arduino library for ESP32, just provides the html content
-> 	* don't use, deprecated
+>     Arduino library for ESP32, just provides the html content
+>     * don't use, deprecated
 
 ### SOURCE: 
-> 	https://github.com/Zheng-Bote/esp32_libs
+>     https://github.com/Zheng-Bote/esp32_libs
 
 ### SYNTAX:
-> 	#include "rz_websocket.h"
-> 	void rz_webserver_start()
+>     #include "rz_websocket.h"
+>     void rz_webserver_start()
 
 ### RETURN:
-> 	void
+>     void
 
 ### HISTORY:
 > Version | Date       | Developer        | Comments
@@ -490,4 +499,5 @@
 > 0.1.0   | 2019-10-27 | RZheng           | created
 > 0.3.0   | 2022-02-26 | RZheng           | modified 
 > 1.0.0   | 2022-02-27 | RZheng           | finalized 
+> 1.1.0   | 2022-03-19 | RZheng           | Constructor for manual WiFi or WiFiManager 
 
